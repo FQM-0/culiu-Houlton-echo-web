@@ -1,5 +1,8 @@
 # ECHO · 回声（网页版）
 
+> 仓库地址：https://github.com/FQM-0/culiu-Houlton-echo-web
+> Unity 原版工程：[culiu-Houlton-echo](https://github.com/FQM-0/culiu-Houlton-echo)
+
 Unity 版 ECHO 的浏览器移植：把原来的第一人称解谜改成 **原生 HTML/CSS/JS + Three.js 前端，Flask 后端**，规则与判定全部搬到了服务端。
 
 ## 项目简介
