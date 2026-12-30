@@ -1,0 +1,60 @@
+{
+  "title": "ECHO · 回声",
+  "subtitle": "Meridian Annex 地下，建筑靠残缺的录音重建自己的房间",
+  "intro": [
+    "你带着一台录音接收器进入 Meridian Annex。",
+    "档案里存着这座建筑的旧记录，眼前却是被重建过的房间。",
+    "比对两边，找出被改过的那一处，把三段记忆按顺序拼回去。"
+  ],
+  "symbols": ["CIRCLE", "TRIANGLE", "DIAMOND"],
+  "memory": [
+    "I. ARRIVAL  ·  We recorded the route into the shelter by hand. Every turn had a name.",
+    "II. RIVER  ·  During the flood the lights went out. The shelter still knew our voices.",
+    "III. RETURN  ·  Put the memories back in the order they happened. The building will remember the door."
+  ],
+  "rooms": [
+    { "id": 0, "name": "Quiet Room", "nameZh": "静室", "template": "quiet", "hint": "起点：先拿走录音接收器" },
+    { "id": 1, "name": "Index Hall", "nameZh": "索引厅", "template": "registry", "hint": "通往四翼的两道门会随进度解锁" },
+    { "id": 2, "name": "Juniper Passage", "nameZh": "杜松廊", "template": "passage", "hint": "门牌 · 读档案后取样" },
+    { "id": 3, "name": "Alder Passage", "nameZh": "赤杨廊", "template": "passage", "hint": "门牌 · 读档案后取样" },
+    { "id": 4, "name": "Inlet Booth", "nameZh": "进水亭", "template": "listening", "hint": "录音 · 听三个音的顺序" },
+    { "id": 5, "name": "Spillway Booth", "nameZh": "泄洪亭", "template": "listening", "hint": "录音 · 听回声返回的时间" },
+    { "id": 6, "name": "Public Gallery", "nameZh": "公共展廊", "template": "exhibit", "hint": "展品 · 判断与档案是否一致" },
+    { "id": 7, "name": "Municipal Store", "nameZh": "市储库", "template": "exhibit", "hint": "展品 · 判断与档案是否一致" },
+    { "id": 8, "name": "Resonance Chamber", "nameZh": "共振室", "template": "alignment", "hint": "三段记忆齐了才能对齐符号" },
+    { "id": 9, "name": "Morning Stair", "nameZh": "晨阶", "template": "exit", "hint": "排水 → 通电 → 出口" }
+  ],
+  "anomalies": {
+    "DUP_JUNIPER": { "label": "Door sign", "labelZh": "门牌", "baseline": "JUNIPER  /  J-17", "altered": "ALDER  /  A-26" },
+    "DUP_ALDER": { "label": "Door sign", "labelZh": "门牌", "baseline": "ALDER  /  A-26", "altered": "JUNIPER  /  J-17" },
+    "RECEIVER_TONES": {
+      "label": "Inlet recording", "labelZh": "进水口录音",
+      "baseline": "LOW / HIGH / MID", "altered": "LOW / MID / HIGH",
+      "tones": [1, 3, 2], "alteredTones": [1, 2, 3]
+    },
+    "ECHO_DELAY": {
+      "label": "Spillway recording", "labelZh": "泄洪道录音",
+      "baseline": "LOW / MID / HIGH · return at 900 ms", "altered": "LOW / MID / HIGH · return at 300 ms",
+      "tones": [1, 2, 3], "alteredTones": [1, 2, 3]
+    },
+    "ARCH_CLOCK": { "label": "Flood clock", "labelZh": "洪水时钟", "baseline": "04:17", "altered": "07:41" },
+    "SHELF_PATTERN": { "label": "Transfer labels", "labelZh": "转运标签", "baseline": "CIRCLE / TRIANGLE / DIAMOND", "altered": "CIRCLE / TRIANGLE / TRIANGLE" },
+    "DOOR_DEPTH": { "label": "Survey recess", "labelZh": "测量凹槽", "baseline": "3 marked depth bands", "altered": "1 marked depth band" },
+    "PANEL_ARROW": { "label": "Evacuation pointer", "labelZh": "疏散指示", "baseline": "LEFT to the river", "altered": "RIGHT to the river" },
+    "LAMP_COUNT": { "label": "Inspection fixtures", "labelZh": "检修灯具", "baseline": "Three fixtures", "altered": "Four fixtures" },
+    "PHOTO_FRAME": { "label": "River photograph", "labelZh": "河道照片", "baseline": "Tower on the left bank", "altered": "Tower on the right bank" },
+    "FLOOR_GRID": { "label": "Sample linoleum", "labelZh": "地胶样本", "baseline": "Dark / Light / Dark", "altered": "Dark / Light / Light" },
+    "ARCHIVE_LABEL": { "label": "Cabinet registry", "labelZh": "档案柜编号", "baseline": "M41 / M42 / M43", "altered": "M41 / M42 / M42" }
+  },
+  "primary": ["DUP_JUNIPER", "DUP_ALDER", "RECEIVER_TONES", "ECHO_DELAY"],
+  "exhibits": [
+    "ARCH_CLOCK",
+    "SHELF_PATTERN",
+    "DOOR_DEPTH",
+    "PANEL_ARROW",
+    "LAMP_COUNT",
+    "PHOTO_FRAME",
+    "FLOOR_GRID",
+    "ARCHIVE_LABEL"
+  ]
+}
